@@ -60,12 +60,63 @@ namespace CardTrader.DataAccess.Migrations
                     b.ToTable("Cards");
                 });
 
+            modelBuilder.Entity("CardTrader.DataAccess.Models.Minigame", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<TimeSpan>("Cooldown")
+                        .HasColumnType("interval");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<Guid>("RedeemKey")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Reward")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RedeemKey")
+                        .IsUnique();
+
+                    b.ToTable("Minigames");
+                });
+
+            modelBuilder.Entity("CardTrader.DataAccess.Models.MinigameUser", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("text");
+
+                    b.Property<int>("MinigameId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("LastRedeemAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("UserId", "MinigameId");
+
+                    b.HasIndex("MinigameId");
+
+                    b.ToTable("MinigameUsers");
+                });
+
             modelBuilder.Entity("CardTrader.DataAccess.Models.User", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("text");
 
                     b.Property<int>("AccessFailedCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Coins")
                         .HasColumnType("integer");
 
                     b.Property<string>("ConcurrencyStamp")
@@ -259,6 +310,25 @@ namespace CardTrader.DataAccess.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("CardTrader.DataAccess.Models.MinigameUser", b =>
+                {
+                    b.HasOne("CardTrader.DataAccess.Models.Minigame", "Minigame")
+                        .WithMany("MinigameUsers")
+                        .HasForeignKey("MinigameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CardTrader.DataAccess.Models.User", "User")
+                        .WithMany("MinigameUsers")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Minigame");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -308,6 +378,16 @@ namespace CardTrader.DataAccess.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("CardTrader.DataAccess.Models.Minigame", b =>
+                {
+                    b.Navigation("MinigameUsers");
+                });
+
+            modelBuilder.Entity("CardTrader.DataAccess.Models.User", b =>
+                {
+                    b.Navigation("MinigameUsers");
                 });
 #pragma warning restore 612, 618
         }
