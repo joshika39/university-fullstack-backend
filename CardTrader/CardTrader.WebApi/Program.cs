@@ -53,6 +53,7 @@ builder.Services.AddControllers()
 
 builder.Services.AddOpenApi("v1", options =>
 {
+    options.AddDocumentTransformer<ApiInfoTransformer>();
     options.AddDocumentTransformer<BearerSecuritySchemeTransformer>();
     options.AddOperationTransformer<BearerSecurityRequirementTransformer>();
 });
