@@ -18,6 +18,7 @@ public static class DbInitializer
 
         // Seed sample data
         CardSeeder.Seed(context);
+        MinigameSeeder.Seed(context);
 
         // Save changes to the DB
         context.SaveChanges();
