@@ -1,5 +1,5 @@
 ﻿using CardTrader.DataAccess.Services;
-using CardTrader.Shared.Dtos;
+using CardTrader.Shared.Dtos.Users;
 using MapsterMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

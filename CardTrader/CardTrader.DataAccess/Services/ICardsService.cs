@@ -2,7 +2,7 @@
 
 namespace CardTrader.DataAccess.Services;
 
-public interface ICardService
+public interface ICardsService
 {
     Task<IReadOnlyCollection<Card>> GetAllAsync();
     Task<Card> GetByIdAsync(int id);

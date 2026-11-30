@@ -1,5 +1,5 @@
 ﻿using CardTrader.DataAccess.Services;
-using CardTrader.Shared.Dtos;
+using CardTrader.Shared.Dtos.Cards;
 using MapsterMapper;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,19 +10,19 @@ namespace CardTrader.WebApi.Controllers;
 public class CardsController : ControllerBase
 {
     private readonly IMapper _mapper;
-    private readonly ICardService _cardService;
+    private readonly ICardsService _cardsService;
 
-    public CardsController(IMapper mapper, ICardService cardService)
+    public CardsController(IMapper mapper, ICardsService cardsService)
     {
         _mapper = mapper;
-        _cardService = cardService;
+        _cardsService = cardsService;
     }
 
     [HttpGet]
     [ProducesResponseType(StatusCodes.Status200OK)]
     public async Task<ActionResult<List<CardResponseDto>>> GetCards()
     {
-        var cards = await _cardService.GetAllAsync();
+        var cards = await _cardsService.GetAllAsync();
         var cardResponseDtos = _mapper.Map<List<CardResponseDto>>(cards);
 
         return cardResponseDtos;
@@ -33,7 +33,7 @@ public class CardsController : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<CardResponseDto>> GetCardById([FromRoute] int id)
     {
-        var card = await _cardService.GetByIdAsync(id);
+        var card = await _cardsService.GetByIdAsync(id);
         var cardResponseDto = _mapper.Map<CardResponseDto>(card);
 
         return cardResponseDto;
