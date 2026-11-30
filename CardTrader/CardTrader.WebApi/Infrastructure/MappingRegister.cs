@@ -2,6 +2,7 @@
 using CardTrader.DataAccess.Services;
 using CardTrader.Shared.Dtos.Auth;
 using CardTrader.Shared.Dtos.Cards;
+using CardTrader.Shared.Dtos.Minigames;
 using CardTrader.Shared.Dtos.Users;
 using Mapster;
 
@@ -23,5 +24,7 @@ public class MappingRegister : IRegister
             .Map(dest => dest.Email, src => src.Email);
 
         config.NewConfig<LoginResult, LoginResponseDto>();
+
+        config.NewConfig<RedeemResult, RedeemResponseDto>();
     }
 }
