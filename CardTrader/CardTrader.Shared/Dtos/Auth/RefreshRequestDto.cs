@@ -1,4 +1,4 @@
-﻿namespace CardTrader.Shared.Dtos;
+﻿namespace CardTrader.Shared.Dtos.Auth;
 
 public record RefreshRequestDto
 {

@@ -1,6 +1,8 @@
 ﻿using CardTrader.DataAccess.Models;
 using CardTrader.DataAccess.Services;
-using CardTrader.Shared.Dtos;
+using CardTrader.Shared.Dtos.Auth;
+using CardTrader.Shared.Dtos.Cards;
+using CardTrader.Shared.Dtos.Users;
 using Mapster;
 
 namespace CardTrader.WebApi.Infrastructure;
