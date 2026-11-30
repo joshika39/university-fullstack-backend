@@ -54,6 +54,10 @@ public class ExceptionToProblemDetailsHandler : IExceptionHandler
         DuplicateUserException =>
             StatusCodes.Status409Conflict,
 
+        // Minigame exceptions
+        MinigameOnCooldownException =>
+            StatusCodes.Status429TooManyRequests,
+
         // Common exceptions
         AccessDeniedException =>
             StatusCodes.Status403Forbidden,

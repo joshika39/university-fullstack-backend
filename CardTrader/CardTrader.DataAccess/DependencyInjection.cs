@@ -35,6 +35,7 @@ public static class DependencyInjection
 
         // Services
         services.AddScoped<ICardsService, CardsService>();
+        services.AddScoped<IMinigamesService, MinigamesService>();
         services.AddScoped<IUsersService, UsersService>();
 
         return services;

@@ -1,4 +1,5 @@
-﻿using CardTrader.DataAccess.Services;
+﻿using CardTrader.DataAccess.Exceptions;
+using CardTrader.DataAccess.Services;
 using CardTrader.Shared.Dtos.Users;
 using MapsterMapper;
 using Microsoft.AspNetCore.Authorization;
@@ -18,6 +19,18 @@ public class UsersController : ControllerBase
     {
         _mapper = mapper;
         _usersService = usersService;
+    }
+
+    [HttpGet("me")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<UserResponseDto>> GetCurrentUser()
+    {
+        var user = await _usersService.GetCurrentUserAsync()
+            ?? throw new AccessDeniedException();
+        var userResponseDto = _mapper.Map<UserResponseDto>(user);
+
+        return userResponseDto;
     }
 
     [HttpGet("{id}")]

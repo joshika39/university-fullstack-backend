@@ -8,6 +8,8 @@ public class CardTraderDbContext : IdentityDbContext<User>
 {
     // DB tables
     public DbSet<Card> Cards { get; set; } = null!;
+    public DbSet<Minigame> Minigames { get; set; } = null!;
+    public DbSet<MinigameUser> MinigameUsers { get; set; } = null!;
 
     public CardTraderDbContext(DbContextOptions<CardTraderDbContext> options)
         : base(options)
