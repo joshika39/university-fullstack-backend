@@ -34,7 +34,7 @@ public static class DependencyInjection
         .AddDefaultTokenProviders();
 
         // Services
-        services.AddScoped<ICardService, CardService>();
+        services.AddScoped<ICardsService, CardsService>();
         services.AddScoped<IUsersService, UsersService>();
 
         return services;

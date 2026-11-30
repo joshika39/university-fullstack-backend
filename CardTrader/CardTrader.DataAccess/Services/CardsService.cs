@@ -4,11 +4,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CardTrader.DataAccess.Services;
 
-internal class CardService : ICardService
+internal class CardsService : ICardsService
 {
     private readonly CardTraderDbContext _context;
 
-    public CardService(CardTraderDbContext context)
+    public CardsService(CardTraderDbContext context)
     {
         _context = context;
     }
